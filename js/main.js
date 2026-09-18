@@ -19,6 +19,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* ---------- DSGVO map consent (Zwei-Klick-Lösung) ----------
+     The map is NOT loaded until the visitor actively clicks. Only then is
+     the OpenStreetMap iframe created and the visitor's IP transmitted. */
+  const mapConsent = document.getElementById("mapConsent");
+  const mapConsentBtn = document.getElementById("mapConsentBtn");
+  if (mapConsent && mapConsentBtn) {
+    mapConsentBtn.addEventListener("click", () => {
+      const src = mapConsent.getAttribute("data-map-src");
+      const iframe = document.createElement("iframe");
+      iframe.src = src;
+      iframe.title = "Karte zum Ristorante Trevi";
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      mapConsent.replaceWith(iframe);
+    });
+  }
+
   /* ---------- Respect reduced motion: skip animation wiring ---------- */
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (prefersReduced) return;

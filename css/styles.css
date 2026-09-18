@@ -821,6 +821,34 @@ a { color: inherit; text-decoration: none; }
 }
 .map-wrap iframe { width: 100%; height: 100%; border: 0; filter: sepia(0.2) saturate(0.9); }
 
+.map-consent {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-cream-warm);
+  padding: 30px;
+}
+.map-consent-inner {
+  max-width: 440px;
+  text-align: center;
+  color: var(--c-ink);
+  font-family: var(--font-body);
+}
+.map-consent-icon { font-size: 40px; display: block; margin-bottom: 8px; }
+.map-consent-title {
+  font-family: var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 18px;
+  color: var(--c-magenta);
+  margin-bottom: 10px;
+}
+.map-consent-text { font-size: 15px; line-height: 1.6; margin-bottom: 18px; }
+.map-consent-link { margin-top: 14px; font-size: 13px; }
+.map-consent-link a { color: var(--c-magenta); text-decoration: underline; }
+
 .imprint {
   background: var(--c-paper);
   border: 1px solid rgba(201, 169, 97, 0.35);

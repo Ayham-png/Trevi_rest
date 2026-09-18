@@ -9,7 +9,7 @@
 <title>Kontakt &amp; Impressum — Ristorante Trevi</title>
 <meta name="description" content="Kontaktieren Sie das Ristorante Trevi — Anschrift, Telefon, E-Mail und Impressum gemäß § 5 TMG." />
 <link rel="stylesheet" href="css/fonts.css?v=2" />
-<link rel="stylesheet" href="css/styles.css?v=8" />
+<link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 <body>
 <div class="page-bg"></div>
@@ -66,12 +66,22 @@
     </div>
 
     <div class="map-wrap">
-      <iframe
-        title="Karte zum Ristorante Trevi"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=7.93%2C48.46%2C7.96%2C48.48&layer=mapnik"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
+      <div class="map-consent" id="mapConsent"
+           data-map-src="https://www.openstreetmap.org/export/embed.html?bbox=7.93%2C48.46%2C7.96%2C48.48&layer=mapnik">
+        <div class="map-consent-inner">
+          <span class="map-consent-icon">&#128506;</span>
+          <p class="map-consent-title">Karte anzeigen</p>
+          <p class="map-consent-text">
+            Zum Schutz Ihrer Daten wird die Karte erst nach Ihrer Zustimmung von
+            OpenStreetMap geladen. Dabei wird Ihre IP-Adresse an OpenStreetMap übertragen.
+          </p>
+          <button type="button" class="btn btn-gold" id="mapConsentBtn">Karte laden</button>
+          <p class="map-consent-link">
+            <a href="https://www.openstreetmap.org/?mlat=48.47&amp;mlon=7.945#map=15/48.47/7.945"
+               target="_blank" rel="noopener noreferrer">Stattdessen bei OpenStreetMap öffnen</a>
+          </p>
+        </div>
+      </div>
     </div>
 
     <!-- ============== IMPRESSUM ============== -->
@@ -187,6 +197,6 @@
   <span class="call-fab-text">Jetzt anrufen</span>
 </a>
 
-<script src="js/main.js?v=4"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
