@@ -57,6 +57,63 @@
   </div>
 </section>
 
+<!-- ============= SILVESTERMENÜ ============= -->
+<section class="section nye-section" id="silvester">
+  <div class="section-inner nye-grid">
+    <figure class="nye-figure" id="nyeFigure" role="button" tabindex="0" aria-label="Silvestermenü vergrößern">
+      <img src="bilder/silvestermenue.jpg" width="2700" height="3819" loading="lazy"
+           alt="Silvestermenü am 31. Dezember 2026, 18:00 bis 22:30 Uhr. Vorspeisen: Feldsalat mit Speck und Kracherle, Kürbiscremesuppe, Burrata mit Kirschtomaten und Basilikum. Hauptspeisen: Combinazione 49,50 €, Kalbsteak 59,50 €, Loup de Mer 59,50 €, Pizza Bianca Gourmet 45,50 €. Dessert: Flute Limoncello, Erdbeer-Tiramisu, Vanilleeis mit Sahne und heißen Waldbeeren. Alle Preise inklusive Vorspeise und Dessert." />
+    </figure>
+    <div class="nye-text">
+      <h2 class="section-title">Silvester</h2>
+      <div class="section-script">bei Trevi</div>
+      <p>Feiern Sie den Jahreswechsel mit uns: ein festliches Menü mit Vorspeise,
+         Hauptgang nach Wahl und Dessert – mit frischem Trüffel, Loup de Mer und
+         hausgemachter Pasta.</p>
+      <p class="nye-when">31. Dezember 2026<br />18:00 – 22:30 Uhr</p>
+      <div class="nye-ctas">
+        <a href="tel:+497812038608" class="btn">Tisch reservieren</a>
+      </div>
+      <p class="nye-hint">Wir bitten um Reservierung – die Plätze sind begrenzt.</p>
+    </div>
+  </div>
+</section>
+<style>
+  .nye-section{padding-top:40px;padding-bottom:20px}
+  .nye-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:center;max-width:1100px}
+  .nye-figure{margin:0;cursor:zoom-in}
+  .nye-figure img{display:block;width:100%;height:auto;border-radius:4px;
+    box-shadow:0 24px 50px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.3)}
+  .nye-text{text-align:center}
+  .nye-text p{font-size:18px;line-height:1.75;color:rgba(246,239,227,.85);max-width:460px;margin:0 auto 14px}
+  .nye-text .nye-when{font-family:var(--font-ui);letter-spacing:2px;color:var(--c-gold-soft);font-size:17px;margin-top:22px}
+  .nye-text .nye-from{font-style:italic;font-size:20px;color:#fff}
+  .nye-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 14px}
+  .nye-text .nye-hint{font-size:15px;font-style:italic;opacity:.75}
+  @media (max-width:860px){
+    .nye-grid{grid-template-columns:1fr}
+    .nye-text{order:-1}
+    .nye-figure{max-width:480px;margin:0 auto}
+  }
+</style>
+
+<div class="lightbox" id="nyeLightbox" role="dialog" aria-label="Silvestermenü groß">
+  <button class="lightbox-close" id="nyeLightboxClose" aria-label="Schließen">Schließen ✕</button>
+  <img src="bilder/silvestermenue.jpg" alt="Silvestermenü" />
+</div>
+<script>
+(function(){
+  var f=document.getElementById('nyeFigure'),lb=document.getElementById('nyeLightbox'),c=document.getElementById('nyeLightboxClose');
+  function open(){lb.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';}
+  f.addEventListener('click',open);
+  f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  c.addEventListener('click',function(e){e.stopPropagation();close();});
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+
 <!-- ============= BETRIEBSFERIEN BANNER ============= -->
 <section class="section vacation-section">
   <div class="section-inner">
@@ -71,7 +128,7 @@
   </div>
 </section>
 <style>
-  .vacation-section{padding-top:10px;padding-bottom:0}
+  .vacation-section{padding-top:30px;padding-bottom:0}
   .vacation-banner{margin:0 auto;max-width:1100px;padding:8px;border:1px solid var(--c-gold);
     border-radius:6px;background:rgba(0,0,0,.15);box-shadow:0 18px 40px rgba(0,0,0,.35)}
   .vacation-banner img{display:block;width:100%;height:auto;border-radius:3px}
